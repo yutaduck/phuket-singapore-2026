@@ -1,0 +1,642 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Phuket &amp; Singapore 2026 · Lisa &amp; Yuta</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400;1,700&family=Noto+Sans+JP:wght@300;400;500;700&family=Inter:wght@300;400;500;600;700&family=Caveat:wght@400;600;700&family=DM+Serif+Display&display=swap" rel="stylesheet">
+<style>
+:root{
+  --teal:#0fbfa9;
+  --teal-dark:#04786a;
+  --gold:#e8b66c;
+  --sunset:#ff8b5b;
+  --navy:#0b2545;
+  --cream:#fff7ec;
+  --paper:#f6efe2;
+  --ink:#10212e;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  font-family:'Inter','Noto Sans JP',sans-serif;
+  background:var(--paper);
+  color:var(--ink);
+  overflow-x:hidden;
+  -webkit-font-smoothing:antialiased;
+}
+
+/* ==== LOCK SCREEN ==== */
+#lock{
+  position:fixed;inset:0;z-index:9999;
+  background:
+    linear-gradient(135deg,rgba(4,120,106,.85) 0%,rgba(15,191,169,.7) 60%,rgba(255,178,122,.8) 100%),
+    url('https://images.unsplash.com/photo-1507525428034-b723cf961d3e?w=1920&q=70') center/cover;
+  display:flex;align-items:center;justify-content:center;
+  transition:opacity .8s ease,visibility .8s;
+}
+#lock.hidden{opacity:0;visibility:hidden;pointer-events:none}
+.lock-card{
+  background:rgba(255,255,255,.14);
+  backdrop-filter:blur(20px) saturate(160%);
+  -webkit-backdrop-filter:blur(20px) saturate(160%);
+  border:1px solid rgba(255,255,255,.3);
+  padding:50px 44px;border-radius:28px;
+  width:90%;max-width:420px;text-align:center;color:#fff;
+  box-shadow:0 30px 80px rgba(0,0,0,.25);
+  animation:floatUp 1s cubic-bezier(.2,.8,.2,1);
+}
+@keyframes floatUp{from{opacity:0;transform:translateY(30px)}to{opacity:1;transform:none}}
+.lock-card h2{font-family:'Playfair Display',serif;font-size:30px;font-weight:900;letter-spacing:1px;margin-bottom:8px}
+.lock-card .sub{font-size:12px;opacity:.85;letter-spacing:3px;text-transform:uppercase;margin-bottom:28px}
+.lock-card input{
+  width:100%;background:rgba(255,255,255,.18);
+  border:1px solid rgba(255,255,255,.4);color:#fff;
+  padding:14px 16px;border-radius:12px;
+  font-size:16px;text-align:center;letter-spacing:2px;
+  outline:none;transition:.2s;
+  font-family:'Inter',sans-serif;
+}
+.lock-card input::placeholder{color:rgba(255,255,255,.55)}
+.lock-card input:focus{background:rgba(255,255,255,.28);border-color:#fff}
+.lock-card button{
+  margin-top:14px;width:100%;
+  background:#fff;color:#04786a;
+  font-weight:700;font-size:13px;letter-spacing:3px;
+  padding:14px;border:0;border-radius:12px;
+  cursor:pointer;text-transform:uppercase;transition:.2s;
+}
+.lock-card button:hover{transform:translateY(-2px);box-shadow:0 12px 30px rgba(0,0,0,.2)}
+.lock-card .err{color:#ffe0d6;font-size:12px;height:16px;margin-top:10px;letter-spacing:1px}
+.lock-card .hint{font-size:11px;opacity:.55;margin-top:18px;letter-spacing:1px}
+
+/* ==== HERO ==== */
+.hero{
+  position:relative;height:100vh;min-height:640px;
+  overflow:hidden;color:#fff;
+  display:flex;align-items:center;justify-content:center;
+}
+.hero-bg{
+  position:absolute;inset:-10%;
+  background-image:url('https://images.unsplash.com/photo-1507525428034-b723cf961d3e?w=1920&q=80');
+  background-size:cover;background-position:center;
+  filter:brightness(.72) saturate(1.1);
+  will-change:transform;
+}
+.hero::after{
+  content:'';position:absolute;inset:0;
+  background:linear-gradient(180deg,rgba(11,37,69,.15) 0%,rgba(11,37,69,.55) 100%);
+}
+.hero-content{position:relative;z-index:2;text-align:center;padding:0 24px;max-width:1100px}
+.hero-eyebrow{font-family:'Caveat',cursive;font-size:30px;color:#ffe0a8;margin-bottom:8px}
+.hero h1{
+  font-family:'Playfair Display',serif;
+  font-size:clamp(48px,9vw,128px);
+  font-weight:900;line-height:1;letter-spacing:-2px;
+  text-shadow:0 6px 30px rgba(0,0,0,.4);
+}
+.hero h1 .amp{font-style:italic;font-weight:400;color:#ffd1a3}
+.hero-sub{margin-top:20px;font-size:13px;letter-spacing:6px;text-transform:uppercase;opacity:.92}
+.hero-dates{
+  margin-top:36px;display:inline-flex;gap:18px;align-items:center;
+  border:1px solid rgba(255,255,255,.4);
+  padding:14px 28px;border-radius:99px;
+  backdrop-filter:blur(8px);
+  font-size:14px;letter-spacing:3px;
+}
+.hero-dates b{font-weight:700}
+.scroll-cue{
+  position:absolute;bottom:28px;left:50%;transform:translateX(-50%);
+  color:#fff;font-size:11px;letter-spacing:3px;opacity:.85;z-index:2;
+}
+.scroll-cue::after{
+  content:'';display:block;width:1px;height:48px;background:#fff;
+  margin:10px auto 0;animation:scrollPulse 1.6s ease-in-out infinite;
+  transform-origin:top;
+}
+@keyframes scrollPulse{0%,100%{transform:scaleY(0);opacity:0}50%{transform:scaleY(1);opacity:1}}
+
+/* ==== SECTIONS ==== */
+section.block{padding:120px 24px;position:relative;overflow:hidden}
+section.block .container{position:relative;z-index:2}
+
+/* Subtle backdrop layer used by sections that have an ambient photo */
+.bg-photo{
+  position:absolute;inset:0;z-index:0;
+  background-size:cover;background-position:center;
+  pointer-events:none;
+  will-change:transform;
+}
+.container{max-width:1100px;margin:0 auto}
+.eyebrow{
+  display:inline-block;font-size:11px;letter-spacing:4px;text-transform:uppercase;
+  font-weight:700;color:var(--teal-dark);margin-bottom:14px;
+}
+.section-title{
+  font-family:'Playfair Display',serif;font-weight:900;
+  font-size:clamp(36px,5vw,60px);line-height:1.05;
+  margin-bottom:18px;letter-spacing:-1px;
+}
+.section-title em{font-style:italic;color:var(--teal-dark);font-weight:400}
+.section-lead{font-size:15px;line-height:1.85;max-width:620px;color:#3a4a55}
+
+/* ==== OVERVIEW ==== */
+.dest-grid{display:grid;grid-template-columns:1fr 1fr;gap:22px;margin-top:60px}
+@media(max-width:760px){.dest-grid{grid-template-columns:1fr}}
+.dest-card{
+  position:relative;height:420px;border-radius:24px;overflow:hidden;
+  cursor:pointer;
+  box-shadow:0 20px 60px rgba(11,37,69,.15);
+  transform-style:preserve-3d;perspective:1000px;
+  transition:transform .6s cubic-bezier(.2,.8,.2,1),box-shadow .4s;
+}
+.dest-card:hover{box-shadow:0 30px 80px rgba(11,37,69,.25)}
+.dest-card .photo{
+  position:absolute;inset:0;background-size:cover;background-position:center;
+  transition:transform 1.2s ease;
+}
+.dest-card:hover .photo{transform:scale(1.08)}
+.dest-card::after{
+  content:'';position:absolute;inset:0;
+  background:linear-gradient(180deg,transparent 35%,rgba(11,37,69,.85) 100%);
+  pointer-events:none;
+}
+.dest-card .body{position:absolute;left:0;right:0;bottom:0;padding:30px;color:#fff;z-index:2}
+.dest-card .body h3{font-family:'Playfair Display',serif;font-size:38px;font-weight:900;line-height:1;margin-bottom:8px}
+.dest-card .body .meta{font-size:11px;letter-spacing:3px;text-transform:uppercase;opacity:.85}
+.dest-card .body .desc{margin-top:14px;font-size:13.5px;line-height:1.7;max-width:340px}
+.dest-card .num{
+  position:absolute;top:24px;left:30px;
+  font-family:'DM Serif Display',serif;font-size:80px;line-height:1;color:#fff;
+  opacity:.35;z-index:2;
+}
+
+/* ==== OVERVIEW ambient ==== */
+.overview-section{
+  background:
+    linear-gradient(rgba(246,239,226,.88), rgba(246,239,226,.94)),
+    url('https://images.unsplash.com/photo-1589394815804-964ed0be2eb5?w=1600&q=70') center/cover no-repeat;
+}
+
+/* ==== FLIGHTS ==== */
+.flights-section{
+  background:
+    linear-gradient(180deg, rgba(255,247,236,.92) 0%, rgba(253,232,210,.94) 100%),
+    url('https://images.unsplash.com/photo-1525625293386-3f8f99389edd?w=1600&q=70') center/cover no-repeat;
+}
+.flights-list{margin-top:60px;display:flex;flex-direction:column;gap:14px}
+.flight-row{
+  background:#fff;border-radius:20px;padding:26px 28px;
+  display:grid;grid-template-columns:auto 1fr auto 1fr auto;gap:20px;align-items:center;
+  box-shadow:0 10px 30px rgba(11,37,69,.08);
+  border:1px solid rgba(11,37,69,.06);
+  transition:.3s;position:relative;overflow:hidden;
+}
+.flight-row::before{
+  content:'';position:absolute;left:0;top:0;bottom:0;width:5px;background:var(--teal);
+}
+.flight-row:hover{transform:translateY(-3px);box-shadow:0 18px 45px rgba(11,37,69,.13)}
+.flight-no{
+  font-family:'Inter',sans-serif;font-weight:700;font-size:12px;letter-spacing:1px;color:var(--teal-dark);
+  background:rgba(15,191,169,.1);padding:8px 14px;border-radius:8px;white-space:nowrap;
+}
+.flight-leg{display:flex;flex-direction:column}
+.flight-leg .code{font-family:'Playfair Display',serif;font-size:32px;font-weight:900;line-height:1}
+.flight-leg .time{font-size:12px;color:#6b7a85;margin-top:4px;letter-spacing:1px}
+.flight-leg.r{text-align:right}
+.flight-line{display:flex;align-items:center;justify-content:center;color:var(--teal-dark);font-size:18px}
+.flight-line::before,.flight-line::after{
+  content:'';flex:1;min-width:30px;height:2px;
+  background:repeating-linear-gradient(90deg,var(--teal) 0 6px,transparent 6px 12px);
+  margin:0 8px;
+}
+@media(max-width:760px){
+  .flight-row{grid-template-columns:1fr;gap:10px;text-align:center}
+  .flight-leg.r{text-align:center}
+  .flight-line::before,.flight-line::after{display:none}
+}
+.flight-stage-label{
+  font-family:'Caveat',cursive;font-size:28px;color:var(--teal-dark);
+  margin:24px 0 4px;
+}
+.flight-stage-label:first-child{margin-top:0}
+
+/* ==== HOTELS ==== */
+.hotels-section{
+  color:#fff;
+  background:
+    linear-gradient(180deg, rgba(11,37,69,.82) 0%, rgba(26,58,94,.88) 100%),
+    url('https://images.unsplash.com/photo-1525625293386-3f8f99389edd?w=1600&q=80') center/cover no-repeat;
+}
+.hotels-section .section-title em{color:#ffd1a3}
+.hotels-section .section-lead{color:rgba(255,255,255,.78)}
+.hotels-grid{display:grid;grid-template-columns:1fr 1fr;gap:22px;margin-top:60px}
+@media(max-width:760px){.hotels-grid{grid-template-columns:1fr}}
+.hotel-card{
+  background:rgba(255,255,255,.06);
+  border:1px solid rgba(255,255,255,.12);
+  border-radius:24px;overflow:hidden;
+  backdrop-filter:blur(12px);
+  transition:.5s;
+}
+.hotel-card:hover{transform:translateY(-6px);border-color:rgba(255,255,255,.3)}
+.hotel-card .photo{height:240px;background-size:cover;background-position:center;transition:transform 1s}
+.hotel-card:hover .photo{transform:scale(1.05)}
+.hotel-card .body{padding:28px}
+.hotel-card .when{display:inline-block;font-family:'Caveat',cursive;font-size:22px;color:#ffd1a3;margin-bottom:6px}
+.hotel-card h4{font-family:'Playfair Display',serif;font-size:26px;font-weight:700;line-height:1.2}
+.hotel-card .loc{margin-top:8px;font-size:11px;letter-spacing:3px;text-transform:uppercase;color:rgba(255,255,255,.6)}
+.hotel-card .nights{margin-top:16px;font-size:13.5px;line-height:1.75;color:rgba(255,255,255,.85)}
+.map-btn{
+  display:inline-flex;align-items:center;gap:8px;
+  margin-top:20px;padding:11px 18px;
+  background:rgba(255,209,163,.15);
+  border:1px solid rgba(255,209,163,.4);
+  color:#ffd1a3;text-decoration:none;border-radius:99px;
+  font-size:12px;font-weight:600;letter-spacing:1.5px;text-transform:uppercase;
+  transition:.25s;
+}
+.map-btn:hover{background:#ffd1a3;color:#0b2545;transform:translateY(-2px);box-shadow:0 10px 24px rgba(255,209,163,.3)}
+.map-btn span{font-size:14px}
+
+/* ==== ACTIVITIES ==== */
+.acts-section{
+  background:
+    linear-gradient(rgba(246,239,226,.90), rgba(246,239,226,.94)),
+    url('https://images.unsplash.com/photo-1589394815804-964ed0be2eb5?w=1600&q=70') center/cover no-repeat;
+}
+.act-col{
+  background:rgba(255,255,255,.55);
+  backdrop-filter:blur(4px);
+  border-radius:20px;
+  padding:30px 26px;
+}
+.act-tabs{margin-top:60px;display:grid;grid-template-columns:1fr 1fr;gap:30px}
+@media(max-width:760px){.act-tabs{grid-template-columns:1fr}}
+.act-col h3{
+  font-family:'Playfair Display',serif;font-weight:900;font-size:36px;
+  display:flex;align-items:baseline;gap:12px;margin-bottom:22px;flex-wrap:wrap;
+}
+.act-col h3 small{font-family:'Caveat',cursive;font-size:22px;color:var(--teal-dark);font-weight:400}
+.act-list{list-style:none;display:flex;flex-direction:column;gap:8px}
+.act-list li{
+  background:#fff;border-radius:12px;padding:14px 18px;
+  font-size:13.5px;line-height:1.6;
+  border-left:3px solid var(--gold);
+  box-shadow:0 4px 14px rgba(11,37,69,.05);
+  transition:.25s;cursor:default;
+}
+.act-list li:hover{transform:translateX(6px);border-left-color:var(--teal);box-shadow:0 8px 20px rgba(11,37,69,.08)}
+.act-list li .label{
+  font-family:'Inter',sans-serif;font-weight:700;font-size:10px;
+  letter-spacing:2px;color:var(--teal-dark);text-transform:uppercase;margin-right:8px;
+}
+
+/* ==== FOOTER ==== */
+.foot{text-align:center;padding:80px 24px;background:linear-gradient(180deg,#fff7ec 0%,#ffe0c2 100%)}
+.foot .sig{font-family:'Caveat',cursive;font-size:54px;color:var(--teal-dark);line-height:1}
+.foot .sm{font-size:11px;letter-spacing:3px;text-transform:uppercase;color:#6b7a85;margin-top:8px}
+.foot .countdown{
+  margin-top:30px;display:inline-flex;gap:8px;align-items:baseline;flex-wrap:wrap;justify-content:center;
+  font-family:'Playfair Display',serif;
+}
+.foot .countdown b{font-size:48px;font-weight:900;color:var(--sunset)}
+.foot .countdown span{font-size:11px;letter-spacing:3px;text-transform:uppercase;color:#6b7a85}
+
+/* ==== UTILS ==== */
+.reveal{opacity:0;transform:translateY(40px);transition:opacity .9s ease,transform .9s ease}
+.reveal.in{opacity:1;transform:none}
+.sparkle{
+  position:fixed;width:8px;height:8px;border-radius:50%;
+  background:radial-gradient(circle,#ffd1a3 0%,transparent 70%);
+  pointer-events:none;z-index:1000;
+}
+
+/* ==== iPhone / SMALL SCREEN ==== */
+@media(max-width:560px){
+  section.block{padding:80px 20px}
+  .container{padding:0 2px}
+  .hero{min-height:560px}
+  .hero h1{letter-spacing:-1px}
+  .hero-eyebrow{font-size:26px}
+  .hero-sub{font-size:11px;letter-spacing:4px}
+  .hero-dates{padding:11px 20px;font-size:12px;gap:12px;letter-spacing:2px}
+  .scroll-cue{bottom:20px;font-size:10px}
+  .scroll-cue::after{height:34px}
+  .lock-card{padding:38px 28px;border-radius:22px}
+  .lock-card h2{font-size:24px}
+  .dest-card{height:340px}
+  .dest-card .body{padding:22px}
+  .dest-card .body h3{font-size:30px}
+  .dest-card .num{font-size:60px;top:18px;left:22px}
+  .flight-row{padding:20px 18px}
+  .flight-leg .code{font-size:26px}
+  .hotel-card .body{padding:22px}
+  .hotel-card h4{font-size:22px}
+  .hotel-card .photo{height:200px}
+  .act-col h3{font-size:28px}
+  .act-list li{padding:12px 14px;font-size:13px}
+  .foot{padding:60px 20px}
+  .foot .sig{font-size:42px}
+  .foot .countdown b{font-size:36px}
+  .map-btn{font-size:11px;padding:10px 16px}
+}
+@media(hover:none){
+  .sparkle{display:none}
+  .dest-card:hover{transform:none}
+}
+</style>
+</head>
+<body>
+
+<!-- LOCK SCREEN -->
+<div id="lock">
+  <form class="lock-card" id="lockForm" autocomplete="off">
+    <h2>✈ Welcome aboard</h2>
+    <div class="sub">Enter password</div>
+    <input type="password" id="pw" placeholder="• • • • • • •" autofocus>
+    <button type="submit">UNLOCK</button>
+    <div class="err" id="err">&nbsp;</div>
+    <div class="hint">Lisa &amp; Yuta · Trip 2026</div>
+  </form>
+</div>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-bg" id="heroBg"></div>
+  <div class="hero-content reveal">
+    <div class="hero-eyebrow">Lisa &amp; Yuta's</div>
+    <h1>Phuket <span class="amp">&amp;</span> Singapore</h1>
+    <div class="hero-sub">Tropical Escape · 2026</div>
+    <div class="hero-dates"><b>27 APR</b> ✈ <b>04 MAY</b></div>
+  </div>
+  <div class="scroll-cue">SCROLL</div>
+</section>
+
+<!-- OVERVIEW -->
+<section class="block overview-section">
+  <div class="container">
+    <div class="reveal">
+      <span class="eyebrow">— THE JOURNEY</span>
+      <h2 class="section-title">From Phuket waves<br>to <em>Marina lights.</em></h2>
+    </div>
+    <div class="dest-grid">
+      <div class="dest-card reveal">
+        <div class="photo" style="background-image:url('https://images.unsplash.com/photo-1507525428034-b723cf961d3e?w=1200&q=80')"></div>
+        <div class="num">01</div>
+        <div class="body">
+          <div class="meta">28 APR — 01 MAY · 3 NIGHTS</div>
+          <h3>Phuket</h3>
+          <div class="desc">波音と、屋台と、夕焼け。サンダルで過ごす3日間。</div>
+        </div>
+      </div>
+      <div class="dest-card reveal">
+        <div class="photo" style="background-image:url('https://images.unsplash.com/photo-1525625293386-3f8f99389edd?w=1200&q=80')"></div>
+        <div class="num">02</div>
+        <div class="body">
+          <div class="meta">01 MAY — 04 MAY · 3 NIGHTS</div>
+          <h3>Singapore</h3>
+          <div class="desc">カニと、チートスと、夜景と。食べて歩く、3日間。</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FLIGHTS -->
+<section class="block flights-section">
+  <div class="container">
+    <div class="reveal">
+      <span class="eyebrow">— FLIGHTS</span>
+      <h2 class="section-title">Three legs.<br><em>One unforgettable</em> sky.</h2>
+    </div>
+    <div class="flights-list">
+
+      <div class="flight-stage-label reveal">→ Outbound · 出発</div>
+      <div class="flight-row reveal">
+        <div class="flight-no">NH843</div>
+        <div class="flight-leg"><div class="code">HND</div><div class="time">4/27 (MON) · 24:40</div></div>
+        <div class="flight-line">✈</div>
+        <div class="flight-leg r"><div class="code">SIN</div><div class="time">4/28 (TUE) · 06:40</div></div>
+        <div class="flight-no">ANA</div>
+      </div>
+      <div class="flight-row reveal">
+        <div class="flight-no">SQ732</div>
+        <div class="flight-leg"><div class="code">SIN</div><div class="time">4/28 (TUE) · 13:15</div></div>
+        <div class="flight-line">✈</div>
+        <div class="flight-leg r"><div class="code">HKT</div><div class="time">4/28 (TUE) · 14:10</div></div>
+        <div class="flight-no">SIA</div>
+      </div>
+
+      <div class="flight-stage-label reveal">→ Phuket → Singapore</div>
+      <div class="flight-row reveal">
+        <div class="flight-no">SQ8695</div>
+        <div class="flight-leg"><div class="code">HKT</div><div class="time">5/1 (FRI) · 14:15</div></div>
+        <div class="flight-line">✈</div>
+        <div class="flight-leg r"><div class="code">SIN</div><div class="time">5/1 (FRI) · 17:25</div></div>
+        <div class="flight-no">SIA</div>
+      </div>
+
+      <div class="flight-stage-label reveal">← Homebound · 帰路</div>
+      <div class="flight-row reveal">
+        <div class="flight-no">NH842</div>
+        <div class="flight-leg"><div class="code">SIN</div><div class="time">5/4 (MON) · 11:05</div></div>
+        <div class="flight-line">✈</div>
+        <div class="flight-leg r"><div class="code">HND</div><div class="time">5/4 (MON) · 19:15</div></div>
+        <div class="flight-no">ANA</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- HOTELS -->
+<section class="block hotels-section">
+  <div class="container">
+    <div class="reveal">
+      <span class="eyebrow" style="color:#ffd1a3">— STAY</span>
+      <h2 class="section-title">Where we'll <em>rest our heads</em>.</h2>
+    </div>
+    <div class="hotels-grid">
+      <div class="hotel-card reveal">
+        <div class="photo" style="background-image:url('images/kalima.jpg')"></div>
+        <div class="body">
+          <div class="when">28 Apr — 01 May · 3 nights</div>
+          <h4>Kalima Resort &amp; Spa</h4>
+          <div class="loc">Phuket, Thailand</div>
+          <div class="nights">パトンビーチ近くの丘の上のリゾート。インフィニティプールやプライベートヴィラでバカンス気分マックス。</div>
+          <a class="map-btn" href="https://maps.app.goo.gl/bYGmR8y5UcxFuchY6" target="_blank" rel="noopener">
+            <span>📍</span> View on Google Maps
+          </a>
+        </div>
+      </div>
+      <div class="hotel-card reveal">
+        <div class="photo" style="background-image:url('images/hotel-boss.jpg');background-position:center 30%"></div>
+        <div class="body">
+          <div class="when">01 May — 04 May · 3 nights</div>
+          <h4>Hotel Boss</h4>
+          <div class="loc">Singapore</div>
+          <div class="nights">Lavender / Bugis 近く、観光・ホーカー・地下鉄どこへもアクセス抜群の都市型ホテル。</div>
+          <a class="map-btn" href="https://maps.app.goo.gl/FzFMezr2hGh5SHcx8" target="_blank" rel="noopener">
+            <span>📍</span> View on Google Maps
+          </a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ACTIVITIES -->
+<section class="block acts-section">
+  <div class="container">
+    <div class="reveal">
+      <span class="eyebrow">— THINGS TO DO</span>
+      <h2 class="section-title">Memo &amp; <em>maybe-do</em> list.</h2>
+      <p class="section-lead">行きたい場所、食べたいもの、やりたいこと。気が向いたら、気が向いた順に。</p>
+    </div>
+    <div class="act-tabs">
+      <div class="act-col reveal">
+        <h3>Phuket <small>— in Thailand</small></h3>
+        <ul class="act-list">
+          <li><span class="label">Beach</span>Patong Beach でのんびり / Karon Viewpoint で夕日</li>
+          <li><span class="label">Tour</span>Phi Phi Islands ボートツアー(早朝出発がおすすめ)</li>
+          <li><span class="label">Temple</span>Big Buddha / Wat Chalong</li>
+          <li><span class="label">Town</span>Old Phuket Town さんぽ・カフェ巡り</li>
+          <li><span class="label">Night</span>Bangla Road ナイトマーケット</li>
+          <li><span class="label">Spa</span>タイ古式マッサージで歩き疲れリセット</li>
+          <li><span class="label">Eat</span>パッタイ / トムヤムクン / マンゴースティッキーライス</li>
+        </ul>
+      </div>
+      <div class="act-col reveal">
+        <h3>Singapore <small>— the lion city</small></h3>
+        <ul class="act-list">
+          <li><span class="label">View</span>Marina Bay Sands SkyPark / Helix Bridge</li>
+          <li><span class="label">Garden</span>Gardens by the Bay (夜の Supertree ショー)</li>
+          <li><span class="label">Icon</span>Merlion Park で記念ショット</li>
+          <li><span class="label">Island</span>Sentosa Island / Universal Studios</li>
+          <li><span class="label">Hawker</span>Maxwell / Lau Pa Sat / Newton で食べ歩き</li>
+          <li><span class="label">Walk</span>Chinatown / Little India / Kampong Glam</li>
+          <li><span class="label">Eat</span>Chili Crab / Hainanese Chicken Rice / Laksa</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer class="foot reveal">
+  <div class="sig">Bon voyage!</div>
+  <div class="sm">Lisa &amp; Yuta · April 2026</div>
+  <div class="countdown" id="cd"></div>
+</footer>
+
+<script>
+// ===== PASSWORD =====
+const PW = '2026Phuket';
+const lock = document.getElementById('lock');
+document.body.style.overflow = 'hidden';
+
+document.getElementById('lockForm').addEventListener('submit', e => {
+  e.preventDefault();
+  const v = document.getElementById('pw').value;
+  if (v === PW) {
+    lock.classList.add('hidden');
+    document.body.style.overflow = '';
+    setTimeout(burst, 200);
+    setTimeout(() => lock.remove(), 900);
+  } else {
+    document.getElementById('err').textContent = 'Incorrect password';
+    document.getElementById('pw').value = '';
+    const card = document.querySelector('.lock-card');
+    card.animate([
+      {transform:'translateX(0)'},{transform:'translateX(-10px)'},
+      {transform:'translateX(10px)'},{transform:'translateX(-6px)'},
+      {transform:'translateX(0)'}
+    ],{duration:300});
+  }
+});
+
+// ===== CONFETTI BURST =====
+function burst() {
+  const colors = ['#0fbfa9','#ffd1a3','#ff8b5b','#fff','#e8b66c','#04786a'];
+  for (let i = 0; i < 80; i++) {
+    const p = document.createElement('div');
+    p.style.cssText = `position:fixed;left:50%;top:50%;width:10px;height:14px;border-radius:2px;background:${colors[i%colors.length]};z-index:9999;pointer-events:none;`;
+    document.body.appendChild(p);
+    const dx = (Math.random()-.5) * window.innerWidth * 1.2;
+    const dy = (Math.random()-.5) * window.innerHeight * 1.2;
+    const r = Math.random() * 720;
+    p.animate([
+      {transform:'translate(-50%,-50%) rotate(0)',opacity:1},
+      {transform:`translate(${dx}px,${dy}px) rotate(${r}deg)`,opacity:0}
+    ],{duration:1400+Math.random()*700,easing:'cubic-bezier(.2,.8,.2,1)'}).onfinish = () => p.remove();
+  }
+}
+
+// ===== REVEAL ON SCROLL =====
+const io = new IntersectionObserver(entries => {
+  entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } });
+}, {threshold: .12});
+document.querySelectorAll('.reveal').forEach(el => io.observe(el));
+
+// ===== HERO PARALLAX =====
+const heroBg = document.getElementById('heroBg');
+window.addEventListener('scroll', () => {
+  const y = window.scrollY;
+  if (y < window.innerHeight) {
+    heroBg.style.transform = `translateY(${y * 0.3}px) scale(1.08)`;
+  }
+}, {passive: true});
+
+// ===== CURSOR SPARKLES (skip on touch devices) =====
+const isTouch = window.matchMedia('(hover: none)').matches;
+let lastSp = 0;
+if (!isTouch) document.addEventListener('mousemove', e => {
+  const now = Date.now();
+  if (now - lastSp < 70) return;
+  lastSp = now;
+  const s = document.createElement('div');
+  s.className = 'sparkle';
+  s.style.left = (e.clientX - 4) + 'px';
+  s.style.top = (e.clientY - 4) + 'px';
+  document.body.appendChild(s);
+  s.animate([
+    {opacity:1, transform:'scale(1)'},
+    {opacity:0, transform:`translate(${(Math.random()-.5)*40}px, ${(Math.random()-.5)*40+20}px) scale(.3)`}
+  ],{duration:900,easing:'ease-out'}).onfinish = () => s.remove();
+});
+
+// ===== COUNTDOWN =====
+function updateCd() {
+  const dep = new Date('2026-04-27T15:40:00Z'); // 24:40 JST = 15:40 UTC
+  const now = new Date();
+  const diff = dep - now;
+  const cd = document.getElementById('cd');
+  if (diff > 0) {
+    const d = Math.floor(diff / 86400000);
+    const h = Math.floor((diff % 86400000) / 3600000);
+    const m = Math.floor((diff % 3600000) / 60000);
+    cd.innerHTML = `<b>${d}</b><span>days</span> <b>${h}</b><span>hrs</span> <b>${m}</b><span>min until takeoff</span>`;
+  } else {
+    const since = -diff;
+    const d = Math.floor(since / 86400000);
+    cd.innerHTML = `<b>${d}</b><span>day(s) into the journey ✨</span>`;
+  }
+}
+updateCd();
+setInterval(updateCd, 30000);
+
+// ===== CARD TILT (skip on touch devices) =====
+if (!isTouch) document.querySelectorAll('.dest-card').forEach(card => {
+  card.addEventListener('mousemove', e => {
+    const r = card.getBoundingClientRect();
+    const x = (e.clientX - r.left) / r.width - .5;
+    const y = (e.clientY - r.top) / r.height - .5;
+    card.style.transform = `translateY(-6px) rotateY(${x*6}deg) rotateX(${-y*6}deg)`;
+  });
+  card.addEventListener('mouseleave', () => card.style.transform = '');
+});
+</script>
+</body>
+</html>
